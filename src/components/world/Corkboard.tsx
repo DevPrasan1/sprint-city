@@ -11,7 +11,7 @@ export function Corkboard({ position, rotation, width = CORKBOARD_WIDTH, height 
   return (
     <mesh position={position} rotation={rotation}>
       <planeGeometry args={[width, height]} />
-      <meshStandardMaterial color={COLOR_CORKBOARD} />
+      <meshStandardMaterial color={COLOR_CORKBOARD} roughness={0.95} metalness={0} />
     </mesh>
   );
 }

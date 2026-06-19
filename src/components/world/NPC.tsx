@@ -1,10 +1,12 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { RigidBody, CapsuleCollider, type RapierRigidBody } from '@react-three/rapier';
+import { CharacterModel } from './CharacterModel';
+import type { CharacterId } from '../../lib/characters';
 import {
   NPC_CAPSULE_RADIUS,
   NPC_CAPSULE_HALF_HEIGHT,
-  COLOR_NPC,
+  NPC_MODEL_Y_OFFSET,
   NPC_SPEED,
   NPC_PAUSE_SECONDS,
 } from '../../config/constants';
@@ -16,9 +18,10 @@ export type NPCProps = {
   waypoints: [number, number][];
   startWaypointIndex?: number;
   isSeated?: boolean;
+  characterId: CharacterId;
 };
 
-export function NPC({ y, waypoints, startWaypointIndex = 0, isSeated = false }: NPCProps) {
+export function NPC({ y, waypoints, startWaypointIndex = 0, isSeated = false, characterId }: NPCProps) {
   const bodyRef = useRef<RapierRigidBody>(null);
   const targetIndex = useRef(startWaypointIndex % waypoints.length);
   const pauseRemaining = useRef(0);
@@ -61,10 +64,7 @@ export function NPC({ y, waypoints, startWaypointIndex = 0, isSeated = false }: 
       position={[startX, y, startZ]}
     >
       <CapsuleCollider args={[NPC_CAPSULE_HALF_HEIGHT, NPC_CAPSULE_RADIUS]} />
-      <mesh castShadow>
-        <capsuleGeometry args={[NPC_CAPSULE_RADIUS, NPC_CAPSULE_HALF_HEIGHT * 2, 4, 8]} />
-        <meshStandardMaterial color={COLOR_NPC} />
-      </mesh>
+      <CharacterModel characterId={characterId} yOffset={NPC_MODEL_Y_OFFSET} />
     </RigidBody>
   );
 }

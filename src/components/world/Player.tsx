@@ -4,6 +4,8 @@ import { useKeyboardControls } from '@react-three/drei';
 import { Ecctrl, type EcctrlHandle } from 'ecctrl';
 import { EcctrlCameraControls, type EcctrlCameraControlsHandle } from 'ecctrl/camera';
 import { useGameStore } from '../../stores/useGameStore';
+import { useCharacterStore } from '../../stores/useCharacterStore';
+import { CharacterModel } from './CharacterModel';
 import {
   ELEVATOR_OFFSET_X,
   ELEVATOR_OFFSET_Z,
@@ -11,6 +13,7 @@ import {
   FLOOR_PITCH,
   FLOOR_THICKNESS,
   FADE_DURATION_MS,
+  PLAYER_MODEL_Y_OFFSET,
 } from '../../config/constants';
 
 const CAPSULE_HALF_HEIGHT = 0.6;
@@ -30,6 +33,7 @@ export function Player() {
   const resolveTeleport = useGameStore((s) => s.resolveTeleport);
   const endFade = useGameStore((s) => s.endFade);
   const setPlayerPosition = useGameStore((s) => s.setPlayerPosition);
+  const playerCharacter = useCharacterStore((s) => s.playerCharacter);
 
   useEffect(() => {
     if (pendingTeleportFloor === null) return;
@@ -68,10 +72,7 @@ export function Player() {
         capsuleHalfHeight={CAPSULE_HALF_HEIGHT}
         capsuleRadius={CAPSULE_RADIUS}
       >
-        <mesh castShadow>
-          <capsuleGeometry args={[CAPSULE_RADIUS, CAPSULE_HALF_HEIGHT * 2, 4, 8]} />
-          <meshStandardMaterial color="dodgerblue" />
-        </mesh>
+        <CharacterModel characterId={playerCharacter} yOffset={PLAYER_MODEL_Y_OFFSET} />
       </Ecctrl>
       <EcctrlCameraControls ref={cameraControlsRef} makeDefault smoothTime={0.1} />
     </>

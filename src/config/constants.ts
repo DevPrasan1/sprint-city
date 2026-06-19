@@ -65,7 +65,6 @@ export const COLOR_DESK = '#5b3a22';
 
 export const NPC_CAPSULE_RADIUS = 0.3;
 export const NPC_CAPSULE_HALF_HEIGHT = 0.5;
-export const COLOR_NPC = '#e07a3f';
 export const NPC_SPEED = 1.5; // units/second
 export const NPC_PAUSE_SECONDS = 2;
 export const NPC_PER_FLOOR = 3; // 1 seated at the desk + 2 patrolling, capped by MAX_NPCS_PER_FLOOR
@@ -75,3 +74,12 @@ export const NPC_WAYPOINTS: [number, number][] = [
   [3, 3],
   [-3, 3],
 ];
+
+export const CHARACTER_MODEL_SCALE = 1;
+// Quaternius rigs are foot-rooted; offset places feet at the capsule collider's bottom.
+const PLAYER_CAPSULE_HALF_HEIGHT = 0.6;
+const PLAYER_CAPSULE_RADIUS = 0.3;
+export const PLAYER_MODEL_Y_OFFSET = -(PLAYER_CAPSULE_HALF_HEIGHT + PLAYER_CAPSULE_RADIUS);
+export const NPC_MODEL_Y_OFFSET = -(NPC_CAPSULE_HALF_HEIGHT + NPC_CAPSULE_RADIUS);
+
+export const CHARACTER_STORAGE_KEY = 'sprintcity-player-character';
