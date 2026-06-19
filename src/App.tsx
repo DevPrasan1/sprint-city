@@ -3,6 +3,9 @@ import { KeyboardControls, type KeyboardControlsEntry } from '@react-three/drei'
 import { Physics } from '@react-three/rapier';
 import { BuildingShell } from './components/world/BuildingShell';
 import { Player } from './components/world/Player';
+import { ElevatorPanel } from './components/ui/ElevatorPanel';
+import { FadeOverlay } from './components/ui/FadeOverlay';
+import { StickyHint } from './components/ui/StickyHint';
 
 const keyboardMap: KeyboardControlsEntry[] = [
   { name: 'forward', keys: ['ArrowUp', 'KeyW'] },
@@ -29,6 +32,9 @@ function App() {
       <div className="absolute top-2 left-2 text-white bg-black/60 px-2 py-1 rounded text-sm">
         Sprint City — Phase 1
       </div>
+      <FadeOverlay />
+      <ElevatorPanel />
+      <StickyHint />
     </div>
   );
 }

@@ -35,3 +35,43 @@ export const STAIRWELL_OFFSET_X = 6; // stairwell center offset from room center
 export const STAIRWELL_OFFSET_Z = 6;
 export const STAIR_STEP_COUNT = 8;
 export const STAIR_STEP_DEPTH = 0.6;
+
+export const ELEVATOR_INTERIOR = 3; // footprint, opposite corner from the stairwell
+export const ELEVATOR_OFFSET_X = -6;
+export const ELEVATOR_OFFSET_Z = -6;
+export const ELEVATOR_LANDING_CLEARANCE = 1; // height above the floor slab to land at
+
+export const FADE_DURATION_MS = 300;
+
+export const LOBBY_ROOM_SIZE = 30; // lobby footprint is bigger than a regular floor
+export const LOBBY_WALL_COLOR = '#f0f0e8';
+export const LOBBY_NORTH_WALL_COLOR = '#a8c0d8';
+export const LOBBY_POINT_LIGHT_INTENSITY = 60;
+export const LOBBY_POINT_LIGHT_DISTANCE = 35;
+
+export const LOBBY_CORKBOARD_WIDTH = 12;
+export const LOBBY_CORKBOARD_HEIGHT = 4;
+
+export const STICKY_WIDTH = 1.6;
+export const STICKY_HEIGHT = 1.1;
+export const STICKY_GRID_COLS = 5;
+export const STICKY_GRID_ROWS = 2;
+export const STICKY_GRID_GAP_X = 0.4;
+export const STICKY_GRID_GAP_Y = 0.3;
+export const STICKY_PIN_DEPTH = 0.06; // how far a sticky sits off the corkboard surface
+
+export const DESK_SIZE: [number, number, number] = [1.4, 1, 1.4];
+export const COLOR_DESK = '#5b3a22';
+
+export const NPC_CAPSULE_RADIUS = 0.3;
+export const NPC_CAPSULE_HALF_HEIGHT = 0.5;
+export const COLOR_NPC = '#e07a3f';
+export const NPC_SPEED = 1.5; // units/second
+export const NPC_PAUSE_SECONDS = 2;
+export const NPC_PER_FLOOR = 3; // 1 seated at the desk + 2 patrolling, capped by MAX_NPCS_PER_FLOOR
+export const NPC_WAYPOINTS: [number, number][] = [
+  [-3, -3],
+  [3, -3],
+  [3, 3],
+  [-3, 3],
+];
