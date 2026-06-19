@@ -31,6 +31,7 @@ import {
   LOBBY_POINT_LIGHT_DISTANCE,
   STICKIES_PER_LOBBY_PAGE,
   NPC_CAPSULE_HALF_HEIGHT,
+  NPC_CAPSULE_RADIUS,
   NPC_WAYPOINTS,
 } from '../../config/constants';
 import { NPC_CHARACTER_VARIANTS } from '../../lib/characters';
@@ -227,19 +228,19 @@ function FloorRoom({ floorIndex }: FloorRoomProps) {
         <>
           <Desk position={[0, baseY + 0.5, 0]} />
           <NPC
-            y={baseY + NPC_CAPSULE_HALF_HEIGHT}
+            y={baseY + NPC_CAPSULE_HALF_HEIGHT + NPC_CAPSULE_RADIUS}
             waypoints={[[0, -1.2]]}
             isSeated
             characterId={NPC_CHARACTER_VARIANTS[0]}
           />
           <NPC
-            y={baseY + NPC_CAPSULE_HALF_HEIGHT}
+            y={baseY + NPC_CAPSULE_HALF_HEIGHT + NPC_CAPSULE_RADIUS}
             waypoints={NPC_WAYPOINTS}
             startWaypointIndex={0}
             characterId={NPC_CHARACTER_VARIANTS[1]}
           />
           <NPC
-            y={baseY + NPC_CAPSULE_HALF_HEIGHT}
+            y={baseY + NPC_CAPSULE_HALF_HEIGHT + NPC_CAPSULE_RADIUS}
             waypoints={NPC_WAYPOINTS}
             startWaypointIndex={2}
             characterId={NPC_CHARACTER_VARIANTS[2]}
