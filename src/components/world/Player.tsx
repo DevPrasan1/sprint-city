@@ -6,6 +6,7 @@ import { EcctrlCameraControls, type EcctrlCameraControlsHandle } from 'ecctrl/ca
 
 const CAPSULE_HALF_HEIGHT = 0.6;
 const CAPSULE_RADIUS = 0.3;
+const SPAWN_POSITION: [number, number, number] = [0, 1, -6];
 
 export function Player() {
   const ecctrlRef = useRef<EcctrlHandle>(null);
@@ -25,7 +26,12 @@ export function Player() {
 
   return (
     <>
-      <Ecctrl ref={ecctrlRef} capsuleHalfHeight={CAPSULE_HALF_HEIGHT} capsuleRadius={CAPSULE_RADIUS}>
+      <Ecctrl
+        ref={ecctrlRef}
+        position={SPAWN_POSITION}
+        capsuleHalfHeight={CAPSULE_HALF_HEIGHT}
+        capsuleRadius={CAPSULE_RADIUS}
+      >
         <mesh castShadow>
           <capsuleGeometry args={[CAPSULE_RADIUS, CAPSULE_HALF_HEIGHT * 2, 4, 8]} />
           <meshStandardMaterial color="dodgerblue" />

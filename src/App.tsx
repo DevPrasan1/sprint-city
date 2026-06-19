@@ -1,7 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { KeyboardControls, type KeyboardControlsEntry } from '@react-three/drei';
 import { Physics } from '@react-three/rapier';
-import { Ground } from './components/world/Ground';
+import { BuildingShell } from './components/world/BuildingShell';
 import { Player } from './components/world/Player';
 
 const keyboardMap: KeyboardControlsEntry[] = [
@@ -21,7 +21,7 @@ function App() {
           <ambientLight intensity={0.5} />
           <directionalLight position={[5, 10, 5]} intensity={1} castShadow />
           <Physics>
-            <Ground />
+            <BuildingShell />
             <Player />
           </Physics>
         </Canvas>
