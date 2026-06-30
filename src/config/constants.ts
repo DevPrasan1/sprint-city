@@ -24,6 +24,7 @@ export const FLOOR_PITCH = WALL_HEIGHT + FLOOR_THICKNESS; // vertical distance b
 export const COLOR_NORTH_WALL = '#7a8a9a'; // tinted so player knows direction
 export const COLOR_WALL = '#c9c9c9';
 export const COLOR_FLOOR = '#9b9b9b';
+export const WALL_OPACITY = 0.4; // semi-transparent so the player can see floors from outside
 
 export const CORKBOARD_WIDTH = 16;
 export const CORKBOARD_HEIGHT = 3;
@@ -83,3 +84,10 @@ export const PLAYER_MODEL_Y_OFFSET = -(PLAYER_CAPSULE_HALF_HEIGHT + PLAYER_CAPSU
 export const NPC_MODEL_Y_OFFSET = -(NPC_CAPSULE_HALF_HEIGHT + NPC_CAPSULE_RADIUS);
 
 export const CHARACTER_STORAGE_KEY = 'sprintcity-player-character';
+
+// GTA-style chase camera: positioned behind the character along its facing direction.
+export const CAMERA_DISTANCE = 5; // units behind the character
+export const CAMERA_HEIGHT = 2.5; // height above the character's feet
+export const CAMERA_LOOK_HEIGHT = 1.2; // look-at point height above the character's feet
+
+export const PLAYER_TURN_SPEED = 2.5; // radians/second, left/right arrow turn rate

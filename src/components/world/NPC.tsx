@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { RigidBody, CapsuleCollider, type RapierRigidBody } from '@react-three/rapier';
 import { CharacterModel } from './CharacterModel';
@@ -26,6 +26,7 @@ export function NPC({ y, waypoints, startWaypointIndex = 0, isSeated = false, ch
   const targetIndex = useRef(startWaypointIndex % waypoints.length);
   const pauseRemaining = useRef(0);
   const [startX, startZ] = waypoints[targetIndex.current];
+  const [isMoving, setIsMoving] = useState(false);
 
   useFrame((_, delta) => {
     if (isSeated || !bodyRef.current) return;
@@ -34,6 +35,7 @@ export function NPC({ y, waypoints, startWaypointIndex = 0, isSeated = false, ch
 
     if (pauseRemaining.current > 0) {
       pauseRemaining.current -= delta;
+      if (isMoving) setIsMoving(false);
       return;
     }
 
@@ -45,6 +47,7 @@ export function NPC({ y, waypoints, startWaypointIndex = 0, isSeated = false, ch
     if (distance < 0.1) {
       pauseRemaining.current = NPC_PAUSE_SECONDS;
       targetIndex.current = (targetIndex.current + 1) % waypoints.length;
+      if (isMoving) setIsMoving(false);
       return;
     }
 
@@ -54,6 +57,7 @@ export function NPC({ y, waypoints, startWaypointIndex = 0, isSeated = false, ch
       y: current.y,
       z: current.z + (dz / distance) * step,
     });
+    if (!isMoving) setIsMoving(true);
   });
 
   return (
@@ -64,7 +68,11 @@ export function NPC({ y, waypoints, startWaypointIndex = 0, isSeated = false, ch
       position={[startX, y, startZ]}
     >
       <CapsuleCollider args={[NPC_CAPSULE_HALF_HEIGHT, NPC_CAPSULE_RADIUS]} />
-      <CharacterModel characterId={characterId} yOffset={NPC_MODEL_Y_OFFSET} />
+      <CharacterModel
+        characterId={characterId}
+        yOffset={NPC_MODEL_Y_OFFSET}
+        clip={isSeated ? 'Idle' : isMoving ? 'Walk' : 'Idle'}
+      />
     </RigidBody>
   );
 }

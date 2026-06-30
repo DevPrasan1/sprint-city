@@ -15,6 +15,7 @@ import {
   COLOR_NORTH_WALL,
   COLOR_WALL,
   COLOR_FLOOR,
+  WALL_OPACITY,
   CORKBOARD_INSET,
   CORKBOARD_HEIGHT,
   STAIRWELL_SIZE,
@@ -127,7 +128,7 @@ function FloorRoom({ floorIndex }: FloorRoomProps) {
         <CuboidCollider args={[half, WALL_HEIGHT / 2, WALL_THICKNESS / 2]} position={[0, wallCenterY, half]} />
         <mesh position={[0, wallCenterY, half]}>
           <boxGeometry args={[roomSize, WALL_HEIGHT, WALL_THICKNESS]} />
-          <meshStandardMaterial color={northWallColor} />
+          <meshStandardMaterial color={northWallColor} transparent opacity={WALL_OPACITY} />
         </mesh>
       </RigidBody>
       {isLobby ? (
@@ -145,7 +146,7 @@ function FloorRoom({ floorIndex }: FloorRoomProps) {
         <CuboidCollider args={[half, WALL_HEIGHT / 2, WALL_THICKNESS / 2]} position={[0, wallCenterY, -half]} />
         <mesh position={[0, wallCenterY, -half]}>
           <boxGeometry args={[roomSize, WALL_HEIGHT, WALL_THICKNESS]} />
-          <meshStandardMaterial color={wallColor} />
+          <meshStandardMaterial color={wallColor} transparent opacity={WALL_OPACITY} />
         </mesh>
       </RigidBody>
 
@@ -154,7 +155,7 @@ function FloorRoom({ floorIndex }: FloorRoomProps) {
         <CuboidCollider args={[WALL_THICKNESS / 2, WALL_HEIGHT / 2, half]} position={[half, wallCenterY, 0]} />
         <mesh position={[half, wallCenterY, 0]}>
           <boxGeometry args={[WALL_THICKNESS, WALL_HEIGHT, roomSize]} />
-          <meshStandardMaterial color={wallColor} />
+          <meshStandardMaterial color={wallColor} transparent opacity={WALL_OPACITY} />
         </mesh>
       </RigidBody>
       {isLobby ? (
@@ -175,7 +176,7 @@ function FloorRoom({ floorIndex }: FloorRoomProps) {
         <CuboidCollider args={[WALL_THICKNESS / 2, WALL_HEIGHT / 2, half]} position={[-half, wallCenterY, 0]} />
         <mesh position={[-half, wallCenterY, 0]}>
           <boxGeometry args={[WALL_THICKNESS, WALL_HEIGHT, roomSize]} />
-          <meshStandardMaterial color={wallColor} />
+          <meshStandardMaterial color={wallColor} transparent opacity={WALL_OPACITY} />
         </mesh>
       </RigidBody>
       {isLobby ? (
